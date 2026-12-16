@@ -1,0 +1,38 @@
+# Runs the e2e tests against the console-table-printer release on PyPI:
+# daily, on push to main, and manually.
+
+name: Daily Tests
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-tests:
+    name: Daily Tests (Python ${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # ubuntu-22.04: newer Ubuntu runners have no Python 3.7
+        os: [ubuntu-22.04, windows-latest]
+        python-version: ['3.7', '3.9', '3.11', '3.13', '3.14']
+      fail-fast: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install latest release from PyPI
+        run: python -m pip install -U --no-cache-dir -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
