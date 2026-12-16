@@ -58,7 +58,7 @@ This repository uses GitHub Actions to run tests automatically:
   - Node.js 12.x (via node12-tests workflow)
   - Node.js 14.x (via node14-tests workflow)
   - Node.js 16.x (via node16-tests workflow)
-- Dependencies are automatically updated via the update-dependencies workflow
+- Dependencies are updated by the update-dependencies workflow, which only runs manually (Actions → Update Dependencies → Run workflow). Until it is run, the tests use the versions pinned in `yarn.lock`, not the latest release
 
 ### Node.js Compatibility
 
