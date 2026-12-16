@@ -1,7 +1,6 @@
 # E2E Tests for console-table-printer and simple-wcswidth
 
 ![Daily Tests](https://github.com/console-table-printer/e2e/workflows/Daily%20Tests/badge.svg)
-![Node.js 14 Tests](https://github.com/console-table-printer/e2e/workflows/Node.js%2014%20Tests/badge.svg)
 ![Node.js 16 Tests](https://github.com/console-table-printer/e2e/workflows/Node.js%2016%20Tests/badge.svg)
 
 This repository contains end-to-end tests for the [console-table-printer](https://github.com/ayonious/console-table-printer) and [simple-wcswidth](https://github.com/ayonious/simple-wcswidth) packages.
@@ -51,17 +50,19 @@ tests/
 
 ## Automated Testing
 
-This repository uses GitHub Actions to run tests automatically:
+This repository uses GitHub Actions to run tests automatically, daily, on push to `main`, on
+pull requests and manually:
 
-- Tests run daily via the daily-tests workflow
-- Tests run on multiple Node.js versions:
-  - Node.js 12.x (via node12-tests workflow)
-  - Node.js 14.x (via node14-tests workflow)
-  - Node.js 16.x (via node16-tests workflow)
-- Dependencies are updated by the update-dependencies workflow, which only runs manually (Actions → Update Dependencies → Run workflow). Until it is run, the tests use the versions pinned in `yarn.lock`, not the latest release
+- `daily-tests.yml` runs the tests on Node.js 18.x, 20.x, 22.x, 24.x and 26.x
+- `node16-tests.yml` runs them on Node.js 16.x, with Jest 29 (Jest 30 does not support Node 16)
 
-### Node.js Compatibility
+## Dependency Updates
 
-- The test suite is compatible with Node.js versions 12, 14, and 16
-- For newer Node.js versions (18+), all tests should run without issues
-- Note: Some testing tools may have specific Node.js version requirements
+- Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm packages and GitHub Actions,
+  grouping minor and patch updates into one PR.
+- `dependabot-weekly-merge.yml` runs every Monday at 06:00 UTC (or manually) and squash-merges
+  the Dependabot PRs whose `Daily Tests` and `Node.js 16.x Tests` jobs, and all other checks, are
+  green. Major version bumps are skipped and left for manual review.
+- The update-dependencies workflow, which only runs manually (Actions → Update Dependencies → Run
+  workflow), bumps every dependency to its latest version at once. Otherwise the tests use the
+  versions pinned in `yarn.lock`, as Dependabot updates them.
