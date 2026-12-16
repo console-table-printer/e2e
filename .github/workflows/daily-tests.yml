@@ -1,5 +1,5 @@
 # Runs the e2e tests against the console-table-printer release on PyPI:
-# daily, on push to main, and manually.
+# daily, on push to main, on pull requests, and manually.
 
 name: Daily Tests
 
@@ -8,6 +8,7 @@ on:
     - cron: '0 0 * * *'
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
