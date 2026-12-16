@@ -29,6 +29,8 @@ on:
   # Also run on push to main branch
   push:
     branches: [ main ]
+  # Run on PRs (Dependabot) so the weekly merge has checks to read
+  pull_request:
   # Allow manual triggering
   workflow_dispatch:
 
