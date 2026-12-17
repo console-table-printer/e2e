@@ -5,6 +5,18 @@
 
 This repository contains end-to-end tests for the [console-table-printer](https://github.com/ayonious/console-table-printer) and [simple-wcswidth](https://github.com/ayonious/simple-wcswidth) packages.
 
+## Test a New Release (manual button)
+
+After publishing a new version of `console-table-printer` or `simple-wcswidth`:
+
+1. Go to **Actions → Update Dependencies → Run workflow** (optionally set a commit message).
+2. The workflow sets only those two packages to their latest npm versions, regenerates `yarn.lock`
+   and commits straight to `main`. Jest, ts-jest and TypeScript are not touched; Dependabot
+   handles those.
+3. Pushes made by a workflow do not start other workflows, so then run **Daily Tests** and
+   **Node.js 16 Tests** by hand (**Actions → the workflow → Run workflow**) to see whether the new
+   release still works.
+
 ## Test Types
 
 ### JavaScript Tests (Jest)
@@ -63,8 +75,3 @@ pull requests and manually:
 - `dependabot-weekly-merge.yml` runs every Monday at 06:00 UTC (or manually) and squash-merges
   the Dependabot PRs whose `Daily Tests` and `Node.js 16.x Tests` jobs, and all other checks, are
   green. Major version bumps are skipped and left for manual review.
-- `update-dependencies.yml` is run manually (Actions → Update Dependencies → Run workflow, with an
-  optional commit message). It sets only `console-table-printer` and `simple-wcswidth` to their
-  latest npm versions, regenerates `yarn.lock`, and commits straight to `main`. Jest, ts-jest and
-  TypeScript are not touched; Dependabot handles those. The push to `main` triggers the test
-  workflows, so a break in a new release of the two packages shows up there.
