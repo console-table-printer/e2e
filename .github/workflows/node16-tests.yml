@@ -52,9 +52,9 @@ jobs:
       - name: Install dependencies
         run: |
           # Install specific Jest version that's compatible with Node.js 16
-          yarn add jest@29.5.0 ts-jest@29.1.0 @types/jest@29.5.0 --dev
+          yarn add jest@29.5.0 ts-jest@29.1.0 @types/jest@29.5.0 --dev --ignore-engines
           # Install without considering yarn.lock to ensure our custom Jest version is actually used
-          yarn install --no-lockfile
+          yarn install --no-lockfile --ignore-engines
 
       - name: Run unit tests
         run: yarn test 
