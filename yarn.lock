@@ -1150,10 +1150,10 @@ color-name@~1.1.4:
   resolved "https://registry.yarnpkg.com/color-name/-/color-name-1.1.4.tgz#c2a09a87acbde69543de6f63fa3995c826c536a2"
   integrity sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==
 
-console-table-printer@^2.16.1:
-  version "2.16.1"
-  resolved "https://registry.yarnpkg.com/console-table-printer/-/console-table-printer-2.16.1.tgz#1137bec8db0267d9552b5e243d99a88f08702999"
-  integrity sha512-Sc9FRJ4O9xKGNrvulNdPfK5SyBcZ6lcaRnDE4AQ/uw6IDtjHhsqyzzqcnMikjyGaiOOF2tNOKoBhbVjRvFy9Lw==
+console-table-printer@2.16.0:
+  version "2.16.0"
+  resolved "https://registry.yarnpkg.com/console-table-printer/-/console-table-printer-2.16.0.tgz#5a693b70c07d5da59fbc7138ff14a623ea0ce5e3"
+  integrity sha512-X46F33vlP/jVYT3ajukzmOea4Bxet/jRjBKY/fhqr0IvTUNdfBYlrh+Juk0eiZJaTJYrzlEd4RFMF5cQac+m/w==
   dependencies:
     simple-wcswidth "^1.1.2"
 
@@ -2270,15 +2270,10 @@ signal-exit@^4.0.1:
   resolved "https://registry.yarnpkg.com/signal-exit/-/signal-exit-4.1.0.tgz#952188c1cbd546070e2dd20d0f41c0ae0530cb04"
   integrity sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==
 
-simple-wcswidth@^1.1.2:
+simple-wcswidth@1.1.2, simple-wcswidth@^1.1.2:
   version "1.1.2"
   resolved "https://registry.yarnpkg.com/simple-wcswidth/-/simple-wcswidth-1.1.2.tgz#66722f37629d5203f9b47c5477b1225b85d6525b"
   integrity sha512-j7piyCjAeTDSjzTSQ7DokZtMNwNlEAyxqSZeCS+CXH7fJ4jx3FuJ/mTW3mE+6JLs4VJBbcll0Kjn+KXI5t21Iw==
-
-simple-wcswidth@^1.2.0:
-  version "1.2.0"
-  resolved "https://registry.yarnpkg.com/simple-wcswidth/-/simple-wcswidth-1.2.0.tgz#c8b92a99681ac5ce304726032d5ebe0177075f89"
-  integrity sha512-QzUC2MdeVEa7d2BLoYAsjv8j/+dmMWvNVw4qKcM3CsxCyM2X2aW3pz/4MM4L+bcQ+2H5h7CwB3CoVi3+kASxsw==
 
 slash@^3.0.0:
   version "3.0.0"

@@ -63,6 +63,8 @@ pull requests and manually:
 - `dependabot-weekly-merge.yml` runs every Monday at 06:00 UTC (or manually) and squash-merges
   the Dependabot PRs whose `Daily Tests` and `Node.js 16.x Tests` jobs, and all other checks, are
   green. Major version bumps are skipped and left for manual review.
-- The update-dependencies workflow, which only runs manually (Actions → Update Dependencies → Run
-  workflow), bumps every dependency to its latest version at once. Otherwise the tests use the
-  versions pinned in `yarn.lock`, as Dependabot updates them.
+- `update-dependencies.yml` is run manually (Actions → Update Dependencies → Run workflow, with an
+  optional commit message). It sets only `console-table-printer` and `simple-wcswidth` to their
+  latest npm versions, regenerates `yarn.lock`, and commits straight to `main`. Jest, ts-jest and
+  TypeScript are not touched; Dependabot handles those. The push to `main` triggers the test
+  workflows, so a break in a new release of the two packages shows up there.
