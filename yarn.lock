@@ -859,11 +859,11 @@ concat-map@0.0.1:
   integrity sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==
 
 console-table-printer@^2.16.1:
-  version "2.16.1"
-  resolved "https://registry.yarnpkg.com/console-table-printer/-/console-table-printer-2.16.1.tgz#1137bec8db0267d9552b5e243d99a88f08702999"
-  integrity sha512-Sc9FRJ4O9xKGNrvulNdPfK5SyBcZ6lcaRnDE4AQ/uw6IDtjHhsqyzzqcnMikjyGaiOOF2tNOKoBhbVjRvFy9Lw==
+  version "2.16.3"
+  resolved "https://registry.yarnpkg.com/console-table-printer/-/console-table-printer-2.16.3.tgz#9832364972e688cf74f608ce8426a4c7585201ca"
+  integrity sha512-3eBFQ5qi4oyAk9f20rSDhtuZS1u5OhN8Fq20VHrsUYILkgu2c8VWvyDdbgjUaWsHouLZq5TjQle1t7TbhqTcAQ==
   dependencies:
-    simple-wcswidth "^1.1.2"
+    simple-wcswidth "^1.2.0"
 
 convert-source-map@^2.0.0:
   version "2.0.0"
@@ -1905,7 +1905,7 @@ signal-exit@^3.0.3, signal-exit@^3.0.7:
   resolved "https://registry.yarnpkg.com/signal-exit/-/signal-exit-3.0.7.tgz#a9a1767f8af84155114eaabd73f99273c8f59ad9"
   integrity sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==
 
-simple-wcswidth@^1.1.2, simple-wcswidth@^1.2.0:
+simple-wcswidth@^1.2.0:
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/simple-wcswidth/-/simple-wcswidth-1.2.0.tgz#c8b92a99681ac5ce304726032d5ebe0177075f89"
   integrity sha512-QzUC2MdeVEa7d2BLoYAsjv8j/+dmMWvNVw4qKcM3CsxCyM2X2aW3pz/4MM4L+bcQ+2H5h7CwB3CoVi3+kASxsw==
