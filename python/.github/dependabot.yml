@@ -1,0 +1,15 @@
+# Dependabot opens weekly update PRs. It has no auto-merge setting of its own:
+# .github/workflows/dependabot-weekly-merge.yml merges the non-major PRs whose
+# required test jobs and all other checks pass every Monday. Major version bumps
+# are left for manual review.
+# No pip entry: requirements.txt is unpinned on purpose, so CI always tests the
+# latest PyPI release and there is nothing for Dependabot to bump.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      non-major:
+        update-types: [minor, patch]
