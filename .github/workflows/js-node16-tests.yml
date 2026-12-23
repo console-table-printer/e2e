@@ -16,11 +16,12 @@
 # The workflow runs:
 # - Daily at 00:00 UTC
 # - On push to main branch
+# - On pull requests
 # - Manually via workflow_dispatch
 #
 # =======================================================================
 
-name: Node.js 16 Tests
+name: JS Node.js 16 Tests
 
 on:
   schedule:
@@ -29,6 +30,8 @@ on:
   # Also run on push to main branch
   push:
     branches: [ main ]
+  # Dependabot PRs need these checks to be merged by dependabot-weekly-merge.yml
+  pull_request:
   # Allow manual triggering
   workflow_dispatch:
 
@@ -36,6 +39,9 @@ jobs:
   node16-tests:
     name: Node.js 16.x Tests
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
 
     steps:
       - name: Checkout code
@@ -46,6 +52,7 @@ jobs:
         with:
           node-version: '16.x'
           cache: 'yarn'
+          cache-dependency-path: js/yarn.lock
 
       - name: Install dependencies
         run: |

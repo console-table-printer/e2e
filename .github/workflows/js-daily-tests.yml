@@ -13,11 +13,12 @@
 # The workflow runs:
 # - Daily at 00:00 UTC
 # - On push to main branch
+# - On pull requests
 # - Manually via workflow_dispatch
 #
 # =======================================================================
 
-name: Daily Tests
+name: JS Daily Tests
 
 on:
   schedule:
@@ -26,6 +27,8 @@ on:
   # Also run on push to main branch
   push:
     branches: [ main ]
+  # Dependabot PRs need these checks to be merged by dependabot-weekly-merge.yml
+  pull_request:
   # Allow manual triggering
   workflow_dispatch:
 
@@ -33,6 +36,9 @@ jobs:
   daily-tests:
     name: Daily Tests (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
     strategy:
       matrix:
         node-version: [18.x, 20.x, 22.x, 24.x, 26.x]
@@ -46,6 +52,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'yarn'
+          cache-dependency-path: js/yarn.lock
 
       - name: Install dependencies
         run: yarn install

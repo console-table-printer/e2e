@@ -10,13 +10,13 @@
 #
 # To run this workflow:
 # 1. Go to Actions tab in the repository
-# 2. Select "Update Dependencies" workflow
+# 2. Select "JS Update Dependencies" workflow
 # 3. Click "Run workflow"
 # 4. Optionally customize the commit message
 #
 # Note: This requires write permissions to the repository
 
-name: Update Dependencies
+name: JS Update Dependencies
 
 on:
   workflow_dispatch:
@@ -32,6 +32,9 @@ permissions:
 jobs:
   update-dependencies:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

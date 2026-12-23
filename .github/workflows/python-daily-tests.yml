@@ -1,7 +1,7 @@
 # Runs the e2e tests against the console-table-printer release on PyPI:
 # daily, on push to main, on pull requests, and manually.
 
-name: Daily Tests
+name: Python Daily Tests
 
 on:
   schedule:
@@ -18,6 +18,9 @@ jobs:
   daily-tests:
     name: Daily Tests (Python ${{ matrix.python-version }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: python
     strategy:
       matrix:
         # ubuntu-22.04: newer Ubuntu runners have no Python 3.7
