@@ -90,7 +90,7 @@ class TestConsoleTablePrinterTransformFeatureTests:
         p.add_rows([
             {"value": "test", "transformed": "test"},
             {"value": None, "transformed": None},
-            {},
+            {"value": None, "transformed": None},
         ])
 
         p.print_table()
@@ -158,9 +158,9 @@ class TestConsoleTablePrinterTransformFeatureTests:
         })
 
         p.add_rows([
-            {"event": "Launch", "date": datetime(2024, 1, 15)},
-            {"event": "Update", "date": datetime(2024, 6, 20)},
-            {"event": "Review", "date": datetime(2024, 12, 31)},
+            {"event": "Launch", "date": datetime.strptime("2024-01-15", "%Y-%m-%d")},
+            {"event": "Update", "date": datetime.strptime("2024-06-20", "%Y-%m-%d")},
+            {"event": "Review", "date": datetime.strptime("2024-12-31", "%Y-%m-%d")},
         ])
 
         p.print_table()

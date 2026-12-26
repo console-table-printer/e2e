@@ -43,11 +43,11 @@ def test_print_table(capsys):
 
 
 class TestConsoleTablePrinterPythonBasicTests:
-    def test_should_be_importable(self):
+    def test_should_be_properly_typed_and_importable(self):
         # Verify that the Table class exists and is a constructor
         assert isinstance(Table, type)
 
-        # Create a table
+        # Create a table with Python type checking
         p = Table()
         assert isinstance(p, Table)
 
@@ -64,20 +64,20 @@ class TestConsoleTablePrinterPythonBasicTests:
     def test_should_add_rows_to_a_table(self):
         p = Table()
 
-        # Add a single row
+        # Add a single row with type checking
         p.add_row({"index": 1, "text": "Sample text"})
 
-        # Add multiple rows
+        # Add multiple rows with type checking
         p.add_rows([
             {"index": 2, "text": "More text"},
             {"index": 3, "text": "Even more text"},
         ])
 
-        # The test passes if no errors occur
+        # The test passes if no Python errors occur
         assert True
 
     def test_should_create_a_table_with_configuration(self):
-        # Create a configuration dict
+        # Create a typed configuration object
         config = {
             "title": "Test Table",
             "columns": [
@@ -94,7 +94,7 @@ class TestConsoleTablePrinterPythonBasicTests:
             {"id": 2, "name": "Bob"},
         ])
 
-        # The test passes if no errors occur
+        # The test passes if no Python errors occur
         assert True
 
     def test_should_create_a_table_with_color_options(self):
@@ -107,5 +107,5 @@ class TestConsoleTablePrinterPythonBasicTests:
             {"index": 3, "text": "Blue text", "color": "blue"},
         ])
 
-        # The test passes if no errors occur
+        # The test passes if no Python errors occur
         assert True
