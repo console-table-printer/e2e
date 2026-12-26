@@ -40,3 +40,72 @@ def test_print_table(capsys):
     Table({"rows": rows}).print_table()
     out = capsys.readouterr().out
     assert out == render_table(rows) + "\n" + render_table(rows) + "\n"
+
+
+class TestConsoleTablePrinterPythonBasicTests:
+    def test_should_be_importable(self):
+        # Verify that the Table class exists and is a constructor
+        assert isinstance(Table, type)
+
+        # Create a table
+        p = Table()
+        assert isinstance(p, Table)
+
+    def test_should_create_a_table_with_columns(self):
+        p = Table({
+            "columns": [
+                {"name": "index", "alignment": "left"},
+                {"name": "text", "alignment": "right"},
+            ],
+        })
+
+        assert isinstance(p, Table)
+
+    def test_should_add_rows_to_a_table(self):
+        p = Table()
+
+        # Add a single row
+        p.add_row({"index": 1, "text": "Sample text"})
+
+        # Add multiple rows
+        p.add_rows([
+            {"index": 2, "text": "More text"},
+            {"index": 3, "text": "Even more text"},
+        ])
+
+        # The test passes if no errors occur
+        assert True
+
+    def test_should_create_a_table_with_configuration(self):
+        # Create a configuration dict
+        config = {
+            "title": "Test Table",
+            "columns": [
+                {"name": "id", "title": "ID", "alignment": "left"},
+                {"name": "name", "title": "Name", "alignment": "right"},
+            ],
+            "sort": lambda row1, row2: row1["id"] - row2["id"],
+        }
+
+        p = Table(config)
+        p.add_rows([
+            {"id": 3, "name": "Charlie"},
+            {"id": 1, "name": "Alice"},
+            {"id": 2, "name": "Bob"},
+        ])
+
+        # The test passes if no errors occur
+        assert True
+
+    def test_should_create_a_table_with_color_options(self):
+        p = Table()
+
+        # Add rows with color options
+        p.add_rows([
+            {"index": 1, "text": "Red text", "color": "red"},
+            {"index": 2, "text": "Green text", "color": "green"},
+            {"index": 3, "text": "Blue text", "color": "blue"},
+        ])
+
+        # The test passes if no errors occur
+        assert True
